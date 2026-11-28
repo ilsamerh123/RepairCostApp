@@ -21,6 +21,9 @@ namespace RepairCostApp.Forms
 
         // Отчеты
         private ToolStripMenuItem reportsToolStripMenuItem;
+        private ToolStripMenuItem reportWordMenuItem;
+        private ToolStripMenuItem reportExcelMenuItem;
+        private ToolStripMenuItem reportPdfMenuItem;
 
         protected override void Dispose(bool disposing)
         {
@@ -33,88 +36,120 @@ namespace RepairCostApp.Forms
 
         private void InitializeComponent()
         {
-            this.menuStrip1 = new MenuStrip();
-
-            this.directoryToolStripMenuItem = new ToolStripMenuItem();
-            this.roomsToolStripMenuItem = new ToolStripMenuItem();
-            this.contractorsToolStripMenuItem = new ToolStripMenuItem();
-            this.costArticlesToolStripMenuItem = new ToolStripMenuItem(); 
-
-            this.operationsToolStripMenuItem = new ToolStripMenuItem();
-            this.repairWorksToolStripMenuItem = new ToolStripMenuItem();
-            this.estimatesToolStripMenuItem = new ToolStripMenuItem(); 
-
-            this.reportsToolStripMenuItem = new ToolStripMenuItem();
-
-            this.menuStrip1.SuspendLayout();
-            this.SuspendLayout();
-
+            menuStrip1 = new MenuStrip();
+            directoryToolStripMenuItem = new ToolStripMenuItem();
+            roomsToolStripMenuItem = new ToolStripMenuItem();
+            contractorsToolStripMenuItem = new ToolStripMenuItem();
+            costArticlesToolStripMenuItem = new ToolStripMenuItem();
+            operationsToolStripMenuItem = new ToolStripMenuItem();
+            repairWorksToolStripMenuItem = new ToolStripMenuItem();
+            estimatesToolStripMenuItem = new ToolStripMenuItem();
+            reportsToolStripMenuItem = new ToolStripMenuItem();
+            reportWordMenuItem = new ToolStripMenuItem();
+            reportExcelMenuItem = new ToolStripMenuItem();
+            reportPdfMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
+            SuspendLayout();
+            // 
             // menuStrip1
-            this.menuStrip1.Items.AddRange(new ToolStripItem[] {
-            this.directoryToolStripMenuItem,
-            this.operationsToolStripMenuItem,
-            this.reportsToolStripMenuItem});
-            this.menuStrip1.Location = new Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new Size(800, 28);
-            this.menuStrip1.TabIndex = 0;
-
-            // directoryToolStripMenuItem (Справочники)
-            this.directoryToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] {
-            this.roomsToolStripMenuItem,
-            this.contractorsToolStripMenuItem,
-            this.costArticlesToolStripMenuItem}); 
-            this.directoryToolStripMenuItem.Name = "directoryToolStripMenuItem";
-            this.directoryToolStripMenuItem.Text = "Справочники";
-
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { directoryToolStripMenuItem, operationsToolStripMenuItem, reportsToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 28);
+            menuStrip1.TabIndex = 0;
+            // 
+            // directoryToolStripMenuItem
+            // 
+            directoryToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { roomsToolStripMenuItem, contractorsToolStripMenuItem, costArticlesToolStripMenuItem });
+            directoryToolStripMenuItem.Name = "directoryToolStripMenuItem";
+            directoryToolStripMenuItem.Size = new Size(117, 24);
+            directoryToolStripMenuItem.Text = "Справочники";
+            // 
             // roomsToolStripMenuItem
-            this.roomsToolStripMenuItem.Name = "roomsToolStripMenuItem";
-            this.roomsToolStripMenuItem.Text = "Помещения";
-            this.roomsToolStripMenuItem.Click += new EventHandler(this.RoomsToolStripMenuItem_Click);
-
+            // 
+            roomsToolStripMenuItem.Name = "roomsToolStripMenuItem";
+            roomsToolStripMenuItem.Size = new Size(186, 26);
+            roomsToolStripMenuItem.Text = "Помещения";
+            roomsToolStripMenuItem.Click += RoomsToolStripMenuItem_Click;
+            // 
             // contractorsToolStripMenuItem
-            this.contractorsToolStripMenuItem.Name = "contractorsToolStripMenuItem";
-            this.contractorsToolStripMenuItem.Text = "Подрядчики";
-            this.contractorsToolStripMenuItem.Click += new EventHandler(this.ContractorsToolStripMenuItem_Click);
-
-            // costArticlesToolStripMenuItem (Статьи затрат)
-            this.costArticlesToolStripMenuItem.Name = "costArticlesToolStripMenuItem";
-            this.costArticlesToolStripMenuItem.Text = "Статьи затрат";
-            this.costArticlesToolStripMenuItem.Click += new EventHandler(this.CostArticlesToolStripMenuItem_Click);
-
-            // operationsToolStripMenuItem (Операции)
-            this.operationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] {
-            this.repairWorksToolStripMenuItem,
-            this.estimatesToolStripMenuItem});
-            this.operationsToolStripMenuItem.Name = "operationsToolStripMenuItem";
-            this.operationsToolStripMenuItem.Text = "Операции";
-
+            // 
+            contractorsToolStripMenuItem.Name = "contractorsToolStripMenuItem";
+            contractorsToolStripMenuItem.Size = new Size(186, 26);
+            contractorsToolStripMenuItem.Text = "Подрядчики";
+            contractorsToolStripMenuItem.Click += ContractorsToolStripMenuItem_Click;
+            // 
+            // costArticlesToolStripMenuItem
+            // 
+            costArticlesToolStripMenuItem.Name = "costArticlesToolStripMenuItem";
+            costArticlesToolStripMenuItem.Size = new Size(186, 26);
+            costArticlesToolStripMenuItem.Text = "Статьи затрат";
+            costArticlesToolStripMenuItem.Click += CostArticlesToolStripMenuItem_Click;
+            // 
+            // operationsToolStripMenuItem
+            // 
+            operationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { repairWorksToolStripMenuItem, estimatesToolStripMenuItem });
+            operationsToolStripMenuItem.Name = "operationsToolStripMenuItem";
+            operationsToolStripMenuItem.Size = new Size(95, 24);
+            operationsToolStripMenuItem.Text = "Операции";
+            // 
             // repairWorksToolStripMenuItem
-            this.repairWorksToolStripMenuItem.Name = "repairWorksToolStripMenuItem";
-            this.repairWorksToolStripMenuItem.Text = "Ремонтные работы";
-            this.repairWorksToolStripMenuItem.Click += new EventHandler(this.RepairWorksToolStripMenuItem_Click);
-
-            // estimatesToolStripMenuItem (Сметы)
-            this.estimatesToolStripMenuItem.Name = "estimatesToolStripMenuItem";
-            this.estimatesToolStripMenuItem.Text = "Сметы";
-            this.estimatesToolStripMenuItem.Click += new EventHandler(this.EstimatesToolStripMenuItem_Click);
-
-            // reportsToolStripMenuItem (Отчеты)
-            this.reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
-            this.reportsToolStripMenuItem.Text = "Отчеты";
-
+            // 
+            repairWorksToolStripMenuItem.Name = "repairWorksToolStripMenuItem";
+            repairWorksToolStripMenuItem.Size = new Size(227, 26);
+            repairWorksToolStripMenuItem.Text = "Ремонтные работы";
+            repairWorksToolStripMenuItem.Click += RepairWorksToolStripMenuItem_Click;
+            // 
+            // estimatesToolStripMenuItem
+            // 
+            estimatesToolStripMenuItem.Name = "estimatesToolStripMenuItem";
+            estimatesToolStripMenuItem.Size = new Size(227, 26);
+            estimatesToolStripMenuItem.Text = "Сметы";
+            estimatesToolStripMenuItem.Click += EstimatesToolStripMenuItem_Click;
+            // 
+            // reportsToolStripMenuItem
+            // 
+            reportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { reportWordMenuItem, reportExcelMenuItem, reportPdfMenuItem });
+            reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
+            reportsToolStripMenuItem.Size = new Size(73, 24);
+            reportsToolStripMenuItem.Text = "Отчеты";
+            // 
+            // reportWordMenuItem
+            // 
+            reportWordMenuItem.Name = "reportWordMenuItem";
+            reportWordMenuItem.Size = new Size(227, 26);
+            reportWordMenuItem.Text = "Справочники (Word)";
+            reportWordMenuItem.Click += reportWordMenuItem_Click;
+            // 
+            // reportExcelMenuItem
+            // 
+            reportExcelMenuItem.Name = "reportExcelMenuItem";
+            reportExcelMenuItem.Size = new Size(227, 26);
+            reportExcelMenuItem.Text = "Операции (Excel)";
+            reportExcelMenuItem.Click += reportExcelMenuItem_Click;
+            // 
+            // reportPdfMenuItem
+            // 
+            reportPdfMenuItem.Name = "reportPdfMenuItem";
+            reportPdfMenuItem.Size = new Size(227, 26);
+            reportPdfMenuItem.Text = "Диаграмма (PDF)";
+            reportPdfMenuItem.Click += reportPdfMenuItem_Click;
+            // 
             // MainForm
-            this.AutoScaleDimensions = new SizeF(8F, 20F);
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(800, 450);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
-            this.Name = "MainForm";
-            this.Text = "Учет стоимости ремонтных работ";
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
+            Name = "MainForm";
+            Text = "Учет стоимости ремонтных работ";
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
         }
     }
 }
