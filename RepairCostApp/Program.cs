@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using RepairCostApp.Data;
 using RepairCostApp.Forms;
+using RepairCostApp.Reports.Builders;
 using RepairCostApp.Repositories;
 using RepairCostApp.Repositories.Implementations;
 using Serilog;
@@ -49,6 +50,14 @@ namespace RepairCostApp
             container.RegisterType<ICostArticleRepository, CostArticleRepository>();
             container.RegisterType<IRepairWorkRepository, RepairWorkRepository>();
             container.RegisterType<IEstimateRepository, EstimateRepository>();
+
+            container.RegisterType<WordBuilder>();
+            container.RegisterType<ExcelBuilder>();
+            container.RegisterType<PdfBuilder>();
+
+            container.RegisterType<FormReportWord>();
+            container.RegisterType<FormReportExcel>();
+            container.RegisterType<FormReportPdf>();
 
             return container;
         }
