@@ -78,8 +78,6 @@ namespace RepairCostApp.Reports.Builders
                             new Run(
                                 new RunProperties(new Bold()),
                                 new Text(h ?? string.Empty))));
-
-                    // --- ШИРИНА: применяем ширину к ячейке ---
                     cell.AppendChild(new TableCellProperties(
                         new TableCellWidth { Width = colWidthPercent.ToString(), Type = TableWidthUnitValues.Pct }));
 
