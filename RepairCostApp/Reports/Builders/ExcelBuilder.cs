@@ -48,13 +48,11 @@ namespace RepairCostApp.Reports.Builders
             var stylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
             stylesPart.Stylesheet = new Stylesheet();
 
-            // fonts: 0 - обычный, 1 - жирный
             var fonts = new Fonts(
                 new Font(new FontSize { Val = 11 }),
                 new Font(new Bold(), new FontSize { Val = 11 }));
             stylesPart.Stylesheet.Append(fonts);
 
-            // fills: 0 - none, 1 - gray125 (обязательные), 2 - серый для шапки
             var fills = new Fills(
                 new Fill(new PatternFill { PatternType = PatternValues.None }),
                 new Fill(new PatternFill { PatternType = PatternValues.Gray125 }),

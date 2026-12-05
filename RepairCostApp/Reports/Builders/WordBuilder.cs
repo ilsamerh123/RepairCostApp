@@ -43,15 +43,14 @@ namespace RepairCostApp.Reports.Builders
         }
 
         public WordBuilder AddTable(
-            IEnumerable<string> headers,
-            IEnumerable<IEnumerable<string>> rows)
+     IEnumerable<string> headers,
+     IEnumerable<IEnumerable<string>> rows)
         {
             var headerList = headers.ToList();
             if (headerList.Count == 0)
                 throw new ArgumentException("Заголовки таблицы не могут быть пустыми", nameof(headers));
 
             var firstHeader = headerList.First();
-
             var rowList = rows.ToList();
 
             var table = new Table();
@@ -62,35 +61,57 @@ namespace RepairCostApp.Reports.Builders
                 new RightBorder { Val = BorderValues.Single },
                 new InsideHorizontalBorder { Val = BorderValues.Single },
                 new InsideVerticalBorder { Val = BorderValues.Single });
-            table.AppendChild(new TableProperties(borders));
+
+            var tableProperties = new TableProperties(
+                borders,
+                new TableWidth { Width = "5000", Type = TableWidthUnitValues.Pct } 
+            );
+            table.AppendChild(tableProperties);
+            int colWidthPercent = 5000 / headerList.Count;
 
             var headerRow = new TableRow();
             headerList
-                .Select(h => new TableCell(
-                    new Paragraph(
-                        new Run(
-                            new RunProperties(new Bold()),
-                            new Text(h ?? string.Empty)))))
+                .Select(h =>
+                {
+                    var cell = new TableCell(
+                        new Paragraph(
+                            new Run(
+                                new RunProperties(new Bold()),
+                                new Text(h ?? string.Empty))));
+
+                    // --- ШИРИНА: применяем ширину к ячейке ---
+                    cell.AppendChild(new TableCellProperties(
+                        new TableCellWidth { Width = colWidthPercent.ToString(), Type = TableWidthUnitValues.Pct }));
+
+                    return cell;
+                })
                 .ToList()
                 .ForEach(cell => headerRow.AppendChild(cell));
             table.AppendChild(headerRow);
-
             rowList
                 .Skip(0)
                 .Select(r =>
                 {
                     var row = new TableRow();
-                    r.Select(cellValue => new TableCell(
-                            new Paragraph(new Run(new Text(cellValue ?? string.Empty)))))
-                        .ToList()
-                        .ForEach(cell => row.AppendChild(cell));
+                    r.Select(cellValue =>
+                    {
+                        var cell = new TableCell(
+                            new Paragraph(new Run(new Text(cellValue ?? string.Empty))));
+
+                        cell.AppendChild(new TableCellProperties(
+                            new TableCellWidth { Width = colWidthPercent.ToString(), Type = TableWidthUnitValues.Pct }));
+
+                        return cell;
+                    })
+                    .ToList()
+                    .ForEach(cell => row.AppendChild(cell));
                     return row;
                 })
                 .ToList()
                 .ForEach(row => table.AppendChild(row));
 
             _body.AppendChild(table);
-            _body.AppendChild(new Paragraph()); 
+            _body.AppendChild(new Paragraph());
 
             _logger.LogInformation(
                 "WordBuilder: добавлена таблица с шапкой '{Header}', строк: {Rows}",
